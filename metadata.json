@@ -1,0 +1,5 @@
+{
+  "name": "Fest-Flow Agent",
+  "description": "Autonomous multi-agent event management system with real-time agent collaboration and human-in-the-loop controls.",
+  "requestFramePermissions": []
+}

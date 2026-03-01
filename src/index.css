@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-navy-700: #334155;
+  --color-neon-blue: #00f2ff;
+  --color-neon-purple: #bc13fe;
+  --color-neon-green: #39ff14;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --spacing-micro: 4px;
+  --spacing-compact: 8px;
+  --spacing-standard: 16px;
+  --spacing-section: 24px;
+  --spacing-major: 32px;
+
+  --radius-enterprise: 12px;
+}
+
+@layer base {
+  body {
+    @apply bg-navy-900 text-slate-200 font-sans antialiased selection:bg-neon-blue/30;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 242, 255, 0.03) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(188, 19, 254, 0.03) 0px, transparent 50%),
+      linear-gradient(to bottom, transparent, #0f172a);
+  }
+
+  h1 { @apply text-3xl font-bold tracking-tight text-white; }
+  h2 { @apply text-xl font-bold tracking-tight text-slate-100; }
+  h3 { @apply text-base font-semibold tracking-tight text-slate-200; }
+}
+
+.glass-panel {
+  @apply bg-navy-800/40 backdrop-blur-xl border border-slate-700/50 shadow-lg rounded-[--radius-enterprise];
+}
+
+.command-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr 360px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+@media (max-width: 1280px) {
+  .command-grid {
+    grid-template-columns: 80px 1fr 320px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .command-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.neon-border {
+  @apply border-neon-blue/30 shadow-[0_0_15px_rgba(0,242,255,0.1)];
+}
+
+.glow-blue {
+  box-shadow: 0 0 25px rgba(0, 242, 255, 0.2);
+}
+
+.glow-purple {
+  box-shadow: 0 0 25px rgba(188, 19, 254, 0.2);
+}
+
+.terminal-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.terminal-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.terminal-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-700/50 rounded-full hover:bg-slate-600/50 transition-colors;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; filter: blur(10px); }
+  50% { opacity: 1; filter: blur(15px); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite;
+}
